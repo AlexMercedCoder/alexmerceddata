@@ -1,0 +1,227 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = 'https://pipeline-downloads.alexmercedcloud.com/set-1';
+const downloads = [
+  { name: 'Starter kit', detail: 'Three ready-to-print 40-card decks, rules, and backs', size: '13 MB ZIP', href: `${base}/PIPELINE_starter_kit.zip`, featured: true },
+  { name: 'All Set 1 card sheets', detail: 'One of every card, arranged nine per page across 23 pages', size: '43 MB PDF', href: `${base}/PPL1_Set_1_all_card_sheets.pdf` },
+  { name: 'Complete creator bundle', detail: 'Cards, art, print sheets, structured card data, and build source', size: '110 MB ZIP', href: `${base}/PIPELINE_Set_1_complete.zip` },
+];
+const decks = [
+  { name: 'Real-Time Rush', subtitle: 'Stream + Semi', description: 'Cheap Instant queries and quick disruption.', href: `${base}/PPL1_starter-real-time-rush.pdf`, color: 'stream' },
+  { name: 'Governed Warehouse', subtitle: 'Batch + Governance', description: 'A slower start with larger jobs and protective plays.', href: `${base}/PPL1_starter-governed-warehouse.pdf`, color: 'batch' },
+  { name: 'AI Lab', subtitle: 'Unstructured + Batch', description: 'Card draw and Similarity Query bonuses.', href: `${base}/PPL1_starter-ai-lab.pdf`, color: 'ai' },
+];
+const dataTypes = [
+  { pip: 'B', name: 'Batch', color: '#2F6FDB', text: 'Big, steady scans' },
+  { pip: 'S', name: 'Stream', color: '#E4572E', text: 'Fast, fragile queries' },
+  { pip: 'J', name: 'Semi-structured', color: '#3BA55C', text: 'Flexible joins and filters' },
+  { pip: 'U', name: 'Unstructured', color: '#8E5BD0', text: 'AI and Similarity plays' },
+  { pip: 'G', name: 'Governance', color: '#B8C0CC', text: 'Protection and control' },
+];
+---
+
+<Layout title="PIPELINE: The Data Engineering Card Game" description="Learn to play PIPELINE, Alex Merced's free two-player print-and-play data engineering card game. Download starter decks, rules, and all 200 Set 1 cards.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Game',
+      name: 'PIPELINE: The Data Engineering Card Game',
+      description: 'A two-player print-and-play card game about building data pipelines and scoring queries across ten rounds.',
+      url: 'https://alexmerceddata.com/pipeline/',
+      numberOfPlayers: '2',
+      author: { '@type': 'Person', name: 'Alex Merced' },
+      isAccessibleForFree: true,
+    })} />
+  </Fragment>
+
+  <div class="pipeline-page">
+    <section class="pipeline-hero" aria-labelledby="pipeline-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal-dot"></span> Free print-and-play · Set 1</p>
+          <h1 id="pipeline-title">PIPELINE<span class="title-colon">:</span><small>The Data Engineering Card Game</small></h1>
+          <p class="hero-lede">Connect data sources. Deploy engines. Run queries before the clock runs out. Build the better data team in exactly ten rounds.</p>
+          <div class="hero-actions">
+            <a class="pipeline-button primary" href={`${base}/PIPELINE_starter_kit.zip`}>Download starter kit <span aria-hidden="true">↓</span></a>
+            <a class="pipeline-button secondary" href="#how-to-play">Learn how to play <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="hero-facts" aria-label="Game at a glance">
+            <li><strong>2</strong><span>players</span></li>
+            <li><strong>10</strong><span>rounds</span></li>
+            <li><strong>40</strong><span>cards per deck</span></li>
+            <li><strong>200</strong><span>unique Set 1 cards</span></li>
+          </ul>
+        </div>
+        <div class="card-fan" aria-label="Sample Source, Engine, and Query cards">
+          <img class="fan-card fan-left" src="/images/pipeline/card-007.webp" alt="Data Warehouse Source card" width="360" height="503" />
+          <img class="fan-card fan-center" src="/images/pipeline/card-043.webp" alt="Batch Cluster Engine card" width="360" height="503" />
+          <img class="fan-card fan-right" src="/images/pipeline/card-077.webp" alt="Daily Sales Rollup Query card" width="360" height="503" />
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-jump container" aria-label="On this page">
+      <a href="#how-to-play">How to play</a>
+      <a href="#turns">Turn sequence</a>
+      <a href="#data">Data types</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#printing">Printing</a>
+    </nav>
+
+    <section class="container pipeline-section" id="how-to-play">
+      <div class="section-heading">
+        <p class="eyebrow">The idea</p>
+        <h2>Build a pipeline. Score the query.</h2>
+        <p>Each player is a data team racing to score Query Points (QP). Your Sources supply Data, your Engines supply Compute, and your Queries turn both into points. Bottlenecks disrupt the other team; Optimizations keep yours moving.</p>
+      </div>
+      <div class="mechanic-grid">
+        <article class="mechanic-card"><span class="mechanic-number">01</span><h3>Connect Sources</h3><p>Play up to one Source each turn. Engage it to produce the Data pips needed to pay card costs.</p><span class="mechanic-tag">Resource</span></article>
+        <article class="mechanic-card"><span class="mechanic-number">02</span><h3>Deploy Engines</h3><p>Engines have Compute and Concurrency. A matching Query type gets an Affinity discount to its Complexity.</p><span class="mechanic-tag">Capacity</span></article>
+        <article class="mechanic-card"><span class="mechanic-number">03</span><h3>Run Queries</h3><p>Pay the Data cost, invite responses, then compare Complexity with Compute. Successful Queries score QP.</p><span class="mechanic-tag">Points</span></article>
+      </div>
+      <div class="callout"><strong>The clock is fixed.</strong> After both players finish their tenth turn, subtract Tech Debt from QP. More points wins. Ties go to fewer failed Queries, then more Sources.</div>
+    </section>
+
+    <section class="turn-section" id="turns">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">At the table</p><h2>Four steps, every turn</h2></div>
+        <ol class="turn-list">
+          <li><span>01</span><div><h3>Refresh</h3><p>Ready your Sources and Engines. Advance Long-Running Queries and resolve any that finish.</p></div></li>
+          <li><span>02</span><div><h3>Ingest</h3><p>Draw one card. If your Backlog is empty, take one Tech Debt instead. The first player skips this step on turn one.</p></div></li>
+          <li><span>03</span><div><h3>Build</h3><p>Connect a Source, deploy Engines, attach cards, play effects, and run Queries in the order you choose.</p></div></li>
+          <li><span>04</span><div><h3>Commit</h3><p>Resolve end-of-turn effects and discard down to seven cards.</p></div></li>
+        </ol>
+        <div class="rules-grid">
+          <div><h3>When a Query runs</h3><p>Choose an available Engine, pay the Data cost, and open a response window. Opponents can play Incidents; you can answer with Instant cards. Last played resolves first. If Compute is lower than Complexity, the Query fails, scores nothing, and gives you one Tech Debt.</p></div>
+          <div><h3>Long-Running work</h3><p>These Queries occupy an Engine slot while Progress counters tick down on your Refresh steps. They can still be disrupted. Unfinished work at game end fails without adding Tech Debt.</p></div>
+        </div>
+        <p class="rules-link">For setup, keywords, and every edge case, use the <a href={`${base}/PIPELINE_rules-and-starter-decks.pdf`}>two-page rules reference ↓</a> or the full design bible in the complete bundle.</p>
+      </div>
+    </section>
+
+    <section class="container pipeline-section" id="data">
+      <div class="section-heading"><p class="eyebrow">Your resources</p><h2>Five kinds of Data</h2><p>Card costs use colored pips. A numbered gray pip can be paid with any type; a Join asks for multiple specific types.</p></div>
+      <div class="data-grid">
+        {dataTypes.map((type) => <div class="data-item" style={`--pip-color:${type.color}`}><span class="data-pip">{type.pip}</span><div><h3>{type.name}</h3><p>{type.text}</p></div></div>)}
+      </div>
+    </section>
+
+    <section class="download-section" id="downloads">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Get the game</p><h2>Choose your download</h2><p>Start with two starter decks for a first game. The full card sheets contain one of each unique Set 1 card; the starter files include the duplicates needed for their 40-card decks.</p></div>
+        <div class="download-grid">
+          {downloads.map((file) => <a class:list={['download-card', { featured: file.featured }]} href={file.href}><div class="download-icon" aria-hidden="true">↓</div><h3>{file.name}</h3><p>{file.detail}</p><span class="download-foot"><span>{file.size}</span><strong>Download ↗</strong></span></a>)}
+        </div>
+        <h3 class="deck-heading">Individual starter decks</h3>
+        <div class="deck-grid">
+          {decks.map((deck) => <a class={`deck-card ${deck.color}`} href={deck.href}><span class="deck-type">{deck.subtitle}</span><h4>{deck.name}</h4><p>{deck.description}</p><span>Five printable pages · PDF <b>Download ↗</b></span></a>)}
+        </div>
+        <div class="secondary-downloads"><a href={`${base}/PIPELINE_rules-and-starter-decks.pdf`}>Rules reference PDF ↗</a><a href={`${base}/PPL1_shared-back-sheet.pdf`}>Shared card backs PDF ↗</a></div>
+      </div>
+    </section>
+
+    <section class="container pipeline-section print-section" id="printing">
+      <div>
+        <p class="eyebrow">Print and play</p>
+        <h2>From download to tabletop</h2>
+        <ol>
+          <li>Print two starter decks at <strong>100% / actual size</strong> on US Letter paper.</li>
+          <li>Print the shared back sheet on the reverse, or sleeve each front with an old playing card.</li>
+          <li>Cut each card to its 63 × 88 mm edge. Use coins or small dice for Progress, Tech Debt, and Signal counters.</li>
+          <li>Shuffle, draw five cards, and race through ten rounds.</li>
+        </ol>
+        <p class="prototype-note">Set 1 is a playable prototype with original procedural illustrations. Its card balance is ready for playtesting, and the complete bundle includes the design bible and editable source data.</p>
+      </div>
+      <img src="/images/pipeline/card-back.webp" alt="Back design shared by every PIPELINE card" width="360" height="503" loading="lazy" />
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .pipeline-page { color: var(--text); margin-top: -4rem; }
+  .pipeline-hero { position: relative; overflow: hidden; padding: 5.8rem 0 4.2rem; background: radial-gradient(circle at 76% 36%, rgba(47,111,219,.24), transparent 34%), radial-gradient(circle at 58% 75%, rgba(212,167,44,.1), transparent 34%), #061326; border-bottom: 1px solid #24415e; }
+  .pipeline-hero::before { content: ''; position: absolute; inset: 0; opacity: .23; background-image: linear-gradient(#305675 1px,transparent 1px),linear-gradient(90deg,#305675 1px,transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(90deg,transparent 14%,#000 75%); pointer-events: none; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(330px,.85fr); align-items: center; gap: 3rem; }
+  .eyebrow { color: #d4a72c; font-size: .8rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 1rem; }
+  .signal-dot { display: inline-block; width: .55rem; height: .55rem; margin-right: .5rem; border-radius: 50%; background: #e4572e; box-shadow: 0 0 12px #e4572e; }
+  h1,h2,h3,h4,p { margin-top: 0; }
+  h1 { font-size: clamp(4.2rem,8.2vw,8rem); letter-spacing: -.085em; line-height: .92; margin: 0 0 1.8rem; color: #fff; }
+  h1 small { display: block; max-width: 15ch; margin-top: 1.1rem; font-size: clamp(1.2rem,2.1vw,1.9rem); line-height: 1.18; letter-spacing: -.025em; color: #d4e3f6; }
+  .title-colon { color: #d4a72c; }
+  .hero-lede { font-size: clamp(1.1rem,1.6vw,1.3rem); color: #b6c8dc; line-height: 1.55; max-width: 34rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 3rem; }
+  .pipeline-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.6rem; padding: .9rem 1.15rem; font-weight: 800; text-decoration: none; border-radius: 7px; transition: transform .2s,border-color .2s,background .2s; }
+  .pipeline-button:hover,.download-card:hover,.deck-card:hover { transform: translateY(-3px); }
+  .pipeline-button.primary { background: #d4a72c; color: #101b2a; }
+  .pipeline-button.secondary { color: #e9f1fa; border: 1px solid #57708b; }
+  .pipeline-button.secondary:hover { border-color: #d4a72c; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 1.2rem 2.25rem; padding: 1.35rem 0 0; border-top: 1px solid #36506b; list-style: none; }
+  .hero-facts li { display: flex; flex-direction: column; gap: .1rem; }
+  .hero-facts strong { color: #fff; font-size: 1.7rem; line-height: 1; }
+  .hero-facts span { color: #9fb4cb; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+  .card-fan { position: relative; height: min(38vw,500px); min-height: 400px; }
+  .fan-card { position: absolute; width: 43%; height: auto; top: 50%; left: 50%; border-radius: 9px; box-shadow: 0 25px 60px rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.35); }
+  .fan-left { transform: translate(-100%,-45%) rotate(-14deg); }
+  .fan-center { z-index: 2; transform: translate(-50%,-52%); }
+  .fan-right { transform: translate(0,-45%) rotate(14deg); }
+  .page-jump { display: flex; flex-wrap: wrap; justify-content: flex-start; height: auto; min-height: 80px; gap: .55rem; padding-top: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #203a55; }
+  .page-jump a { padding: .4rem .7rem; color: #a9c2da; text-decoration: none; border: 1px solid #2d4660; border-radius: 99px; font-size: .85rem; }
+  .page-jump a:hover { color: #fff; border-color: #d4a72c; }
+  .pipeline-section { padding-top: 5.4rem; padding-bottom: 5.4rem; }
+  .section-heading { max-width: 730px; margin-bottom: 2.2rem; }
+  .section-heading h2,.print-section h2 { font-size: clamp(2.1rem,4vw,3.4rem); letter-spacing: -.05em; line-height: 1.08; margin-bottom: 1rem; }
+  .section-heading > p:last-child { color: #aabed2; font-size: 1.05rem; line-height: 1.65; }
+  .mechanic-grid,.download-grid,.deck-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+  .mechanic-card { padding: 1.55rem; min-height: 265px; border: 1px solid #2c4764; border-radius: 10px; background: linear-gradient(150deg,#122b47,#0c2038); display: flex; flex-direction: column; }
+  .mechanic-number { color: #d4a72c; font-family: monospace; font-weight: 800; letter-spacing: .08em; }
+  .mechanic-card h3 { color: #fff; font-size: 1.4rem; margin: 1.3rem 0 .6rem; }
+  .mechanic-card p { color: #adc1d5; line-height: 1.55; }
+  .mechanic-tag { margin-top: auto; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: #74c8d3; }
+  .callout { margin-top: 1.2rem; padding: 1.35rem 1.5rem; border-left: 4px solid #d4a72c; background: #10243b; color: #c6d7e6; line-height: 1.6; }
+  .callout strong { color: #fff; }
+  .turn-section { padding: 5.3rem 0; background: #0b1e33; border-block: 1px solid #26415d; }
+  .turn-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; padding: 0; list-style: none; }
+  .turn-list li { padding: 1.35rem; border-top: 3px solid #d4a72c; background: #102740; }
+  .turn-list li > span { color: #d4a72c; font: bold 1.5rem monospace; }
+  .turn-list h3 { color: #fff; margin: 1.1rem 0 .5rem; }
+  .turn-list p { color: #afc1d4; line-height: 1.52; font-size: .94rem; margin: 0; }
+  .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .rules-grid h3 { color: #e8f0f8; font-size: 1.3rem; }
+  .rules-grid p { color: #aebfd0; line-height: 1.65; }
+  .rules-link { margin: 1.3rem 0 0; color: #9fb3c9; }
+  .rules-link a,.secondary-downloads a { color: #d4b751; font-weight: 700; }
+  .data-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .8rem; }
+  .data-item { padding: 1rem; border: 1px solid #284460; background: #0e243d; border-radius: 9px; }
+  .data-pip { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--pip-color); color: #fff; font-weight: 900; box-shadow: 0 0 0 3px rgba(255,255,255,.1); }
+  .data-item h3 { margin: 1rem 0 .3rem; color: #fff; font-size: 1rem; }
+  .data-item p { color: #9eb3c9; font-size: .82rem; line-height: 1.4; margin: 0; }
+  .download-section { padding: 5.3rem 0; background: linear-gradient(155deg,#112d49,#071a2e 65%); border-block: 1px solid #284460; }
+  .download-card { display: flex; flex-direction: column; padding: 1.55rem; min-height: 255px; border: 1px solid #3b5875; border-radius: 10px; background: #112941; color: inherit; text-decoration: none; transition: transform .2s,border-color .2s; }
+  .download-card:hover { border-color: #d4a72c; }
+  .download-card.featured { background: linear-gradient(145deg,#28485d,#183c53); border-color: #d4a72c; }
+  .download-icon { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; color: #15263b; background: #d4a72c; border-radius: 6px; font-weight: 900; font-size: 1.3rem; }
+  .download-card h3 { color: #fff; font-size: 1.35rem; margin: 1.4rem 0 .4rem; }
+  .download-card p { color: #aabed1; line-height: 1.45; }
+  .download-foot { display: flex; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .8rem; border-top: 1px solid #3d5973; font-size: .8rem; color: #a7bdd1; }
+  .download-foot strong { color: #f2d77b; }
+  .deck-heading { color: #fff; font-size: 1.4rem; margin: 3.4rem 0 1rem; }
+  .deck-card { display: flex; flex-direction: column; min-height: 205px; padding: 1.3rem; border: 1px solid #415a75; border-left: 5px solid var(--deck-color); border-radius: 8px; color: inherit; text-decoration: none; background: #0d2238; transition: transform .2s,border-color .2s; }
+  .deck-card:hover { border-color: var(--deck-color); }
+  .deck-card.stream { --deck-color: #e4572e; }.deck-card.batch { --deck-color: #2f6fdb; }.deck-card.ai { --deck-color: #8e5bd0; }
+  .deck-type { color: var(--deck-color); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .deck-card h4 { color: #fff; font-size: 1.15rem; margin: .9rem 0 .4rem; }
+  .deck-card p { color: #a5bbcf; font-size: .92rem; line-height: 1.45; }
+  .deck-card > span:last-child { display: flex; justify-content: space-between; gap: .3rem; margin-top: auto; color: #8fa9c1; font-size: .76rem; }
+  .deck-card b { color: #f1d472; }
+  .secondary-downloads { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.6rem; }
+  .print-section { display: grid; grid-template-columns: 1fr 220px; gap: 4rem; align-items: center; }
+  .print-section ol { padding-left: 1.4rem; color: #b6c8d9; line-height: 1.7; }
+  .print-section li { padding-left: .35rem; margin-bottom: .55rem; }
+  .print-section strong { color: #fff; }
+  .print-section img { width: 100%; height: auto; transform: rotate(5deg); border-radius: 8px; box-shadow: 0 25px 50px rgba(0,0,0,.5); }
+  .prototype-note { margin-top: 1.7rem; padding-top: 1.2rem; border-top: 1px solid #29425b; color: #829cb4; font-size: .87rem; line-height: 1.5; }
+  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; }.card-fan { height: 440px; min-height: 0; max-width: 650px; width: 100%; margin: 0 auto; }.turn-list { grid-template-columns: repeat(2,1fr); }.data-grid { grid-template-columns: repeat(3,1fr); } }
+  @media (max-width: 700px) { .pipeline-hero { padding: 4rem 0 2rem; }.hero-grid { gap: 0; }.card-fan { height: 340px; }.fan-card { width: 42%; }.pipeline-section,.turn-section,.download-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }.mechanic-grid,.download-grid,.deck-grid,.rules-grid { grid-template-columns: 1fr; }.mechanic-card,.download-card { min-height: 0; }.turn-list { grid-template-columns: 1fr; }.data-grid { grid-template-columns: repeat(2,1fr); }.print-section { grid-template-columns: 1fr; }.print-section img { max-width: 180px; margin: 0 auto; }.hero-facts { gap: 1rem; }.hero-facts li { width: calc(50% - .5rem); } }
+  @media (prefers-reduced-motion: reduce) { .pipeline-button,.download-card,.deck-card { transition: none; } }
+</style>
