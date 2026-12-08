@@ -1,0 +1,68 @@
+{
+  "slug": "ai-and-water-use",
+  "title": "AI and Water: What the Numbers Say, What They Hide, and Where the Real Risks Live",
+  "description": "How much water AI actually uses, why per-prompt figures differ by a factor of 1,000, where local scarcity bites, and which viral claims hold up.",
+  "standfirst": "Ask ten people how much water AI uses and the answers differ by a factor of a thousand. This essay lays out the definitions, the history, the local conflicts, the efficiency trends, and a scorecard of which claims survive scrutiny.",
+  "kicker": "ESSAY / COMPUTE AND WATER",
+  "published": "2026-12-08",
+  "keywords": [
+    "AI water use",
+    "data center water consumption",
+    "data center cooling",
+    "water usage effectiveness",
+    "WUE",
+    "PUE",
+    "scope 1 scope 2 water",
+    "AI sustainability",
+    "data center siting",
+    "LBNL data center report",
+    "water scarcity"
+  ],
+  "sections": [
+    {
+      "id": "start-with-three-definitions-or-every-number-will-mislead-you",
+      "label": "Start With Three Definitions, or Every Number Will Mislead You"
+    },
+    {
+      "id": "how-data-centers-have-used-water-and-how-that-has-changed",
+      "label": "How Data Centers Have Used Water, and How That Has Changed"
+    },
+    {
+      "id": "reading-a-per-prompt-number-without-getting-fooled",
+      "label": "Reading a Per-Prompt Number Without Getting Fooled"
+    },
+    {
+      "id": "why-data-centers-are-not-equal-neighbors",
+      "label": "Why Data Centers Are Not Equal Neighbors"
+    },
+    {
+      "id": "overstated-or-understated-both-depending-on-the-map",
+      "label": "Overstated or Understated: Both, Depending on the Map"
+    },
+    {
+      "id": "how-to-actually-measure-it",
+      "label": "How to Actually Measure It"
+    },
+    {
+      "id": "efficiency-real-reasons-for-optimism-and-their-limits",
+      "label": "Efficiency: Real Reasons for Optimism, and Their Limits"
+    },
+    {
+      "id": "the-long-term-case-environment-health-and-learning",
+      "label": "The Long-Term Case: Environment, Health, and Learning"
+    },
+    {
+      "id": "what-is-exaggerated-and-what-is-not",
+      "label": "What Is Exaggerated and What Is Not"
+    },
+    {
+      "id": "where-this-is-heading",
+      "label": "Where This Is Heading"
+    },
+    {
+      "id": "conclusion",
+      "label": "Conclusion"
+    }
+  ],
+  "wordCount": 7681
+}

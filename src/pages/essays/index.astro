@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import meta from '../../data/essays/ai-and-water-use.json';
+
+const published = new Date(`${meta.published}T00:00:00Z`);
+const publishedLabel = published.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const readMinutes = Math.max(1, Math.round(meta.wordCount / 250));
+---
+
+<Layout
+	title="Essays | Long Form on AI, Data, and What a Buildout Costs"
+	description="Long-form essays by Alex Merced on AI, data infrastructure, and the resource costs a buildout leaves behind."
+>
+	<div class="container essay-index-head">
+		<p class="essay-kicker">ESSAYS / LONG FORM</p>
+		<h1>Essays</h1>
+		<p>
+			Longer pieces on the questions that do not fit in a social post: what AI costs in water and power, which
+			numbers people quote about it, and where the evidence stops supporting the story. Every figure is pinned
+			to its scope, its place, and its date.
+		</p>
+	</div>
+
+	<div class="container">
+		<ul class="essay-list">
+			<li class="essay-item">
+				<div class="essay-item-meta">
+					<time datetime={meta.published}>{publishedLabel}</time>
+					<span>{readMinutes} min read</span>
+				</div>
+				<div>
+					<h2><a href="/essays/ai-and-water-use/">{meta.title}</a></h2>
+					<p>{meta.standfirst}</p>
+					<a class="essay-item-link" href="/essays/ai-and-water-use/">Read the essay <span aria-hidden="true">→</span></a>
+				</div>
+			</li>
+		</ul>
+	</div>
+</Layout>
+
+<style is:global>
+	.essay-index-head { padding-bottom: 2rem; border-bottom: 1px solid var(--secondary); }
+	.essay-kicker {
+		font-size: 0.78rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--accent);
+		margin-bottom: 0.9rem;
+	}
+	.essay-index-head h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: 1rem; color: var(--text); }
+	.essay-index-head p { max-width: 760px; color: var(--text-muted); font-size: 1.1rem; line-height: 1.7; }
+
+	.essay-list { list-style: none; padding: 0; margin: 0; }
+	.essay-item {
+		display: grid;
+		grid-template-columns: 190px minmax(0, 1fr);
+		gap: 2.5rem;
+		padding: 2.25rem 0;
+		border-bottom: 1px solid var(--secondary);
+	}
+	.essay-item-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	.essay-item h2 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.8rem; }
+	.essay-item h2 a { color: var(--text); text-decoration: none; }
+	.essay-item h2 a:hover { color: var(--accent); }
+	.essay-item p { color: var(--text-muted); line-height: 1.7; max-width: 720px; margin-bottom: 1rem; }
+	.essay-item-link {
+		color: var(--accent);
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		text-decoration: none;
+	}
+	.essay-item-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+	@media (max-width: 760px) {
+		.essay-item { grid-template-columns: 1fr; gap: 1rem; }
+	}
+</style>
