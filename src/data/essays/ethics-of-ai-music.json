@@ -1,0 +1,75 @@
+{
+  "slug": "ethics-of-ai-music",
+  "title": "The Ethics of Making Music with AI",
+  "description": "Who counts as a musician or a songwriter when AI makes the sound, where the tool genuinely helps, where it causes harm, and why disclosure has to be normal.",
+  "standfirst": "AI is a tool that makes sounds. What matters is what you do with it, what you claim about it, and whose work you take to get there.",
+  "kicker": "ESSAY / AI AND MUSIC",
+  "published": "2026-10-30",
+  "canonical": "https://alexmercedmusic.com/ethics-of-ai-music/",
+  "keywords": [
+    "AI music",
+    "Suno",
+    "AI ethics",
+    "AI songwriting",
+    "AI voice cloning",
+    "music disclosure",
+    "session musicians",
+    "AI artist",
+    "generative music"
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "label": "A tool that makes sounds"
+    },
+    {
+      "id": "labels",
+      "label": "Musician is not the same as guitarist"
+    },
+    {
+      "id": "songwriting",
+      "label": "Who wrote the song?"
+    },
+    {
+      "id": "benefits",
+      "label": "What AI is good for"
+    },
+    {
+      "id": "misuse",
+      "label": "Where it goes wrong"
+    },
+    {
+      "id": "consequences",
+      "label": "The cost nobody planned for"
+    },
+    {
+      "id": "history",
+      "label": "We have had this argument before"
+    },
+    {
+      "id": "fans",
+      "label": "What fans are actually buying"
+    },
+    {
+      "id": "disclosure",
+      "label": "Be upfront about the method"
+    },
+    {
+      "id": "live",
+      "label": "Can an AI artist play a show?"
+    },
+    {
+      "id": "for-yourself",
+      "label": "Making music for yourself"
+    },
+    {
+      "id": "personalization",
+      "label": "Many more voices, each one quieter"
+    },
+    {
+      "id": "bottom-line",
+      "label": "The bottom line"
+    }
+  ],
+  "wordCount": 6257
+}

@@ -1,39 +1,57 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import meta from '../../data/essays/ai-and-water-use.json';
 
-const published = new Date(`${meta.published}T00:00:00Z`);
-const publishedLabel = published.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const readMinutes = Math.max(1, Math.round(meta.wordCount / 250));
+type EssayMeta = {
+	slug: string;
+	title: string;
+	description: string;
+	standfirst: string;
+	kicker: string;
+	published: string;
+	canonical: string;
+	wordCount: number;
+	sections: { id: string; label: string }[];
+};
+
+const metas = import.meta.glob('../../data/essays/*.json', { import: 'default', eager: true }) as Record<string, EssayMeta>;
+
+const essays = Object.entries(metas)
+	.map(([path, meta]) => ({ ...meta, slug: path.split('/').pop()!.replace(/\.json$/, '') }))
+	.sort((a, b) => (a.published < b.published ? 1 : -1));
 ---
 
 <Layout
 	title="Essays | Long Form on AI, Data, and What a Buildout Costs"
-	description="Long-form essays by Alex Merced on AI, data infrastructure, and the resource costs a buildout leaves behind."
+	description="Long-form essays by Alex Merced on AI, data infrastructure, music, and the resource and human costs a buildout leaves behind."
 >
 	<div class="container essay-index-head">
 		<p class="essay-kicker">ESSAYS / LONG FORM</p>
 		<h1>Essays</h1>
 		<p>
-			Longer pieces on the questions that do not fit in a social post: what AI costs in water and power, which
-			numbers people quote about it, and where the evidence stops supporting the story. Every figure is pinned
-			to its scope, its place, and its date.
+			Longer pieces on the questions that do not fit in a social post: what AI costs in water and power, who
+			gets to call themselves a musician when a model makes the sound, and where the evidence stops supporting
+			the story. Every figure is pinned to its scope, its place, and its date.
 		</p>
 	</div>
 
 	<div class="container">
 		<ul class="essay-list">
-			<li class="essay-item">
-				<div class="essay-item-meta">
-					<time datetime={meta.published}>{publishedLabel}</time>
-					<span>{readMinutes} min read</span>
-				</div>
-				<div>
-					<h2><a href="/essays/ai-and-water-use/">{meta.title}</a></h2>
-					<p>{meta.standfirst}</p>
-					<a class="essay-item-link" href="/essays/ai-and-water-use/">Read the essay <span aria-hidden="true">→</span></a>
-				</div>
-			</li>
+			{essays.map((essay) => (
+				<li class="essay-item">
+					<div class="essay-item-meta">
+						<time datetime={essay.published}>
+							{new Date(`${essay.published}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+						</time>
+						<span>{Math.max(1, Math.round(essay.wordCount / 250))} min read</span>
+						<span>Originally at {new URL(essay.canonical).hostname.replace(/^www\./, '')}</span>
+					</div>
+					<div>
+						<h2><a href={`/essays/${essay.slug}/`}>{essay.title}</a></h2>
+						<p>{essay.standfirst}</p>
+						<a class="essay-item-link" href={`/essays/${essay.slug}/`}>Read the essay <span aria-hidden="true">→</span></a>
+					</div>
+				</li>
+			))}
 		</ul>
 	</div>
 </Layout>
